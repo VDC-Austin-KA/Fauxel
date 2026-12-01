@@ -16,11 +16,11 @@ namespace Fauxel.Revit
                 var panel = app.CreateRibbonPanel(tab, "Progress");
                 var dll = Assembly.GetExecutingAssembly().Location;
 
-                panel.AddItem(Button(dll, "Settings", "Settings", nameof(Commands.SettingsCommand), "Set API URL, key and project id"));
+                panel.AddItem(Button(dll, "Settings", "Settings", typeof(Commands.SettingsCommand), "Set API URL, key and project id"));
                 panel.AddSeparator();
-                panel.AddItem(Button(dll, "ExportModel", "Export\nModel", nameof(Commands.ExportModelCommand), "Send model elements to Fauxel"));
-                panel.AddItem(Button(dll, "SyncProgress", "Sync\nProgress", nameof(Commands.SyncProgressCommand), "Write verified field progress into the model"));
-                panel.AddItem(Button(dll, "ClearOverrides", "Clear\nOverrides", nameof(Commands.ClearOverridesCommand), "Remove Fauxel colors from the Fauxel Progress view"));
+                panel.AddItem(Button(dll, "ExportModel", "Export\nModel", typeof(Commands.ExportModelCommand), "Send model elements to Fauxel"));
+                panel.AddItem(Button(dll, "SyncProgress", "Sync\nProgress", typeof(Commands.SyncProgressCommand), "Write verified field progress into the model"));
+                panel.AddItem(Button(dll, "ClearOverrides", "Clear\nOverrides", typeof(Commands.ClearOverridesCommand), "Remove Fauxel colors from the Fauxel Progress view"));
                 return Result.Succeeded;
             }
             catch (Exception ex)
@@ -32,7 +32,8 @@ namespace Fauxel.Revit
 
         public Result OnShutdown(UIControlledApplication app) => Result.Succeeded;
 
-        static PushButtonData Button(string dll, string id, string text, string cls, string tip) =>
-            new PushButtonData("Fauxel_" + id, text, dll, "Fauxel.Revit.Commands." + cls) { ToolTip = tip };
+        // Commands are nested types: Revit needs the CLR name "Fauxel.Revit.Commands+X"; a dotted name is "not found in the assembly".
+        static PushButtonData Button(string dll, string id, string text, Type cmd, string tip) =>
+            new PushButtonData("Fauxel_" + id, text, dll, cmd.FullName) { ToolTip = tip };
     }
 }
