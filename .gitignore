@@ -21,6 +21,7 @@ fixtures/downloaded/
 *.insv
 *.insp
 *.ifc
+!infra/smoke/tiny.ifc
 *.rvt
 *.nwd
 *.nwc
